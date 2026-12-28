@@ -1,12 +1,40 @@
 @tailwind base;@tailwind components;@tailwind utilities;
-@layer components{
-.input{@apply w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500}
-.btn{@apply inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-50}
-.btn-p{@apply bg-teal-600 text-white border-teal-600 hover:bg-teal-700}
-.btn-d{@apply bg-red-600 text-white border-red-600 hover:bg-red-700}
-.card{@apply bg-white rounded-xl border border-slate-200 shadow-sm p-4}
-.th{@apply px-3 py-2 text-left text-xs font-semibold uppercase text-slate-500 bg-slate-50 whitespace-nowrap}
-.td{@apply px-3 py-2 text-sm border-t border-slate-100 whitespace-nowrap}
+@layer base{
+ body{@apply bg-ink-900 text-ink-200 antialiased font-sans;font-feature-settings:"cv11","ss01"}
+ ::selection{background:rgba(34,211,238,.3)}
+ :focus-visible{outline:2px solid #22d3ee;outline-offset:2px}
+ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.75)}
 }
-body{@apply bg-slate-100 text-slate-800 antialiased}
-@media print{body *{visibility:hidden}.print-area,.print-area *{visibility:visible}.print-area{position:absolute;left:0;top:0;width:100%;box-shadow:none!important}.no-print{display:none!important}}
+@layer components{
+ .panel{@apply bg-ink-850 border border-ink-700 rounded-lg shadow-panel}
+ .panel-h{@apply flex items-center justify-between gap-3 px-4 pt-3.5 pb-2}
+ .panel-t{@apply text-[13px] font-semibold text-ink-100 tracking-tight}
+ .eyebrow{@apply text-[10.5px] uppercase tracking-[.12em] text-ink-400 font-medium}
+ .num{@apply font-mono tabular-nums}
+ .input{@apply w-full rounded-md border border-ink-600 bg-ink-950/60 px-3 py-2 text-sm text-ink-100 placeholder:text-ink-400 focus:outline-none focus:border-signal focus:ring-1 focus:ring-signal}
+ .btn{@apply inline-flex items-center justify-center gap-1.5 rounded-md px-3 py-2 text-[13px] font-medium border border-ink-600 bg-ink-800 text-ink-100 hover:border-ink-500 hover:bg-ink-700 disabled:opacity-40 disabled:pointer-events-none transition-colors min-h-[36px]}
+ .btn-p{@apply bg-signal text-ink-950 border-signal hover:bg-signal-soft hover:border-signal-soft font-semibold}
+ .btn-d{@apply bg-transparent text-bad border-bad/50 hover:bg-bad/10 hover:border-bad}
+ .btn-q{@apply border-transparent bg-transparent hover:bg-ink-800}
+ .th{@apply px-3 py-2 text-left text-[10.5px] font-semibold uppercase tracking-wider text-ink-400 bg-ink-900/60 whitespace-nowrap border-b border-ink-700}
+ .td{@apply px-3 py-2 text-[13px] border-b border-ink-700/60 whitespace-nowrap}
+ .tr-h{@apply hover:bg-ink-800/60}
+ .chip{@apply inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium}
+ .tab{@apply inline-flex items-center gap-1.5 h-11 px-3 text-[13px] font-medium text-ink-300 border-b-2 border-transparent hover:text-ink-100 whitespace-nowrap}
+ .tab-on{@apply text-ink-100 border-signal}
+}
+/* Printed MIS report: light, ink-friendly */
+@media print{
+ @page{size:A4;margin:14mm}
+ body{background:#fff!important;color:#111!important}
+ .no-print{display:none!important}
+ .print-sheet{background:#fff!important;color:#111!important;border:0!important;box-shadow:none!important}
+ .print-sheet *{color:#111!important;border-color:#d4d8de!important;background:transparent!important}
+ .print-sheet .print-bar{background:#0e7490!important}
+ main{padding:0!important;max-width:none!important}
+ .print-sheet{max-width:none!important;margin:0!important;border-radius:0!important}
+ .print-sheet>div{padding:0!important}
+ .print-sheet .overflow-x-auto{overflow:visible!important}
+ .print-sheet .th,.print-sheet .td{padding:5px 6px!important;font-size:10.5px!important;white-space:normal!important}
+ .print-sheet section{break-inside:avoid}
+}
